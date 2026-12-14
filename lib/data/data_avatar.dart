@@ -1,3 +1,5 @@
+import 'package:flutter_application_cat_game/data/avatar.dart';
+
 /// Contiene los datos con los que trabajares en nuestra App
 /// Se puede añadir más funcionalidad. 
 class DataAvatar {
@@ -275,5 +277,14 @@ class DataAvatar {
       "age": 30,
       "job_title": "Sales Representative"
     }
-  ]; 
+  ];
+
+  static List<Avatar> obtenerAvatars() {
+    List<Avatar> lista = [];
+    for (int i = 0; i < rawData.length; i++) {
+      Avatar a = Avatar.fromMap(rawData[i]);
+      lista.add(a);
+    }
+    return lista;
+  }
 }
