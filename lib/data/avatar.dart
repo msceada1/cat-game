@@ -11,4 +11,14 @@ class Avatar {
   String? image;
 
   Avatar({this.id, this.firstName, this.lastName, this.age, this.jobTitle});
+
+  // constructor que crea un objeto avatar a partir de un mapa de rawData
+  Avatar.fromMap(Map<String, dynamic> datos) {
+    id = datos["id"];
+    firstName = datos["first_name"];
+    lastName = datos["last_name"];
+    age = datos["age"];
+    jobTitle = datos["job_title"];
+    image = "assets/avatars/avatar_${datos["id"]}.png";
+  }
 }
